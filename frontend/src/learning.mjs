@@ -20,7 +20,14 @@ export function previewWordSet(source) {
     if (!line.includes(separator)) {
       separator = line.includes(';') ? ';' : ' - ';
     }
-    const separatorIndex = line.indexOf(separator);
+    const fallbackMatches =
+      separator === ' - ' && !line.includes(separator)
+        ? [...line.matchAll(/(?<=[ \u00a0])[-\u2010-\u2015\u2212\ufe63\uff0d](?=[ \u00a0])/g)]
+        : [];
+    if (fallbackMatches.length) separator = fallbackMatches[0][0];
+    const separatorIndex = fallbackMatches.length
+      ? fallbackMatches[0].index
+      : line.indexOf(separator);
     const prompt = separatorIndex < 1 ? '' : line.slice(0, separatorIndex).trim();
     const answer = separatorIndex < 1 ? '' : line.slice(separatorIndex + separator.length).trim();
     let error = null;
@@ -29,9 +36,11 @@ export function previewWordSet(source) {
       separatorIndex < 1 ||
       !prompt ||
       !answer ||
-      line.indexOf(separator, separatorIndex + separator.length) !== -1
+      (fallbackMatches.length
+        ? fallbackMatches.length !== 1
+        : line.indexOf(separator, separatorIndex + separator.length) !== -1)
     ) {
-      error = `Linje ${index + 1} må inneholde et hint og et svar, atskilt med tab, semikolon eller « - ».`;
+      error = `Linje ${index + 1} må inneholde et hint og et svar, atskilt med tabulator, semikolon eller en bindestrek eller tankestrek med mellomrom på begge sider.`;
     } else if (entries.length >= MAX_WORDS_PER_SET) {
       error = `Et ordsett kan inneholde maksimalt ${MAX_WORDS_PER_SET} ord.`;
     } else if (prompt.length > MAX_WORD_LENGTH || answer.length > MAX_WORD_LENGTH) {

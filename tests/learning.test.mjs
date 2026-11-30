@@ -41,6 +41,93 @@ test('accepts paste separators, previews malformed rows, and enforces set limits
   assert.throws(() => parseWordSet(`${'x'.repeat(201)}\ty`), /200 tegn/);
 });
 
+test('parses pasted spaced dashes without changing existing separator precedence', () => {
+  const cases = [
+    [
+      'Crazy - Gal\n\u00a0Pain - Smerte\n\u00a0Hurt - Skadet',
+      [
+        ['Crazy', 'Gal'],
+        ['Pain', 'Smerte'],
+        ['Hurt', 'Skadet'],
+      ],
+    ],
+    [
+      'Crazy\u00a0-\u00a0Gal\nPain – Smerte\nHurt — Skadet',
+      [
+        ['Crazy', 'Gal'],
+        ['Pain', 'Smerte'],
+        ['Hurt', 'Skadet'],
+      ],
+    ],
+    [
+      '-‐‑‒–—―−﹣－'
+        .split('')
+        .map((dash) => ` well-known \u00a0${dash}\u00a0  ice-cream `)
+        .join('\n'),
+      '-‐‑‒–—―−﹣－'.split('').map(() => ['well-known', 'ice-cream']),
+    ],
+    [
+      '\nfirst;value – extra\nleft;still\tanswer - content\nold - new – extra\nmixed\u00a0- \u00a0value\n',
+      [
+        ['first', 'value – extra'],
+        ['left;still', 'answer - content'],
+        ['old', 'new – extra'],
+        ['mixed', 'value'],
+      ],
+    ],
+  ];
+
+  for (const [source, pairs] of cases) {
+    const lineNumbers = source
+      .split('\n')
+      .flatMap((line, index) => (line.trim() ? [index + 1] : []));
+    const expected = pairs.map(([prompt, answer], index) => ({
+      id: String(index),
+      lineNumber: lineNumbers[index],
+      prompt,
+      answer,
+      error: null,
+    }));
+    assert.deepEqual(previewWordSet(source), expected);
+    assert.deepEqual(
+      parseWordSet(source),
+      expected.map(({ id, prompt, answer }) => ({ id, prompt, answer })),
+    );
+  }
+});
+
+test('rejects invalid fallback separators with original line numbers', () => {
+  for (const source of [
+    '\u00a0–\u00a0answer',
+    'prompt\u00a0–\u00a0',
+    'one\u00a0–\u00a0two\u00a0—\u00a0three',
+    'one\u00a0–\u00a0—\u00a0three',
+    'well-known',
+    'a–b',
+    'a -b',
+    'a- b',
+    'a \u00adb',
+    'a \u00ad b',
+  ]) {
+    const entries = previewWordSet(`valid;pair\n\n${source}`);
+    assert.deepEqual(entries[0], {
+      id: '0',
+      lineNumber: 1,
+      prompt: 'valid',
+      answer: 'pair',
+      error: null,
+    });
+    assert.equal(entries[1].lineNumber, 3);
+    assert.match(entries[1].error, /^Linje 3 /);
+    assert.throws(() => parseWordSet(`valid;pair\n\n${source}`), { message: entries[1].error });
+  }
+
+  const [repeated] = previewWordSet('one\u00a0–\u00a0two\u00a0—\u00a0three');
+  assert.equal(repeated.prompt, 'one');
+  assert.equal(repeated.answer, 'two\u00a0—\u00a0three');
+  assert.match(repeated.error, /^Linje 1 /);
+});
+
 test('creates practice entries in the selected direction', () => {
   const words = parseWordSet('hund\tdog');
   assert.deepEqual(wordsForDirection(words, 'answer-to-prompt'), [
