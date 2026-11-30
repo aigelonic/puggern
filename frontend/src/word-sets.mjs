@@ -1,4 +1,4 @@
-import { MAX_LANGUAGE_NAME_LENGTH, MAX_WORDS_PER_SET, MAX_WORD_LENGTH } from './learning.mjs?v=10';
+import { MAX_LANGUAGE_NAME_LENGTH, MAX_WORDS_PER_SET, MAX_WORD_LENGTH } from './learning.mjs?v=11';
 
 export const WORD_SETS_KEY = 'puggern.word-sets';
 export const WORD_SETS_VERSION = 1;

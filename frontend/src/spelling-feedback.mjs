@@ -1,4 +1,4 @@
-import { MAX_WORD_LENGTH, normalizeAnswer } from './learning.mjs?v=10';
+import { MAX_WORD_LENGTH, normalizeAnswer } from './learning.mjs?v=11';
 
 const GRAPHEME_SEGMENTER_OPTIONS = { granularity: 'grapheme' };
 
