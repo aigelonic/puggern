@@ -1,4 +1,4 @@
-import { isValidProgress, normalizeProgress } from './learning.mjs?v=10';
+import { isValidProgress, normalizeProgress } from './learning.mjs?v=11';
 import { isValidResult, isValidRun, MAX_HISTORY, newestFirst } from './history.mjs?v=3';
 
 export const PROFILE_STATE_KEY = 'puggern.profile-state';

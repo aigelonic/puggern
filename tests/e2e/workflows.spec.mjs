@@ -964,6 +964,35 @@ test('word-set action disclosure supports keyboard and mobile without starting p
   await expect(page.getByRole('heading', { name: 'Mobilsett' })).toBeVisible();
 });
 
+test('previews and saves pasted pairs with non-breaking spaces and typographic dashes', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Nytt ordsett' }).click();
+  await page.getByLabel('Navn på ordsettet').fill('Limt inn');
+  await page.getByLabel('Hint og svar').fill('Crazy\u00a0-\u00a0Gal\nPain – Smerte\nHurt — Skadet');
+
+  const pairs = [
+    ['Crazy', 'Gal'],
+    ['Pain', 'Smerte'],
+    ['Hurt', 'Skadet'],
+  ];
+  for (const [index, [prompt, answer]] of pairs.entries()) {
+    await expect(page.getByLabel(`Hint, linje ${index + 1}`)).toHaveValue(prompt);
+    await expect(page.getByLabel(`Svar, linje ${index + 1}`)).toHaveValue(answer);
+  }
+  await expect(page.locator('.preview-row.invalid')).toHaveCount(0);
+  await saveAfterMinimumTime(page, 'Lagre ordsett');
+  const set = page.getByRole('listitem').filter({ hasText: 'Limt inn' });
+  await expect(set).toContainText('3 ord');
+  await page.reload();
+  await clickSetAction(set, 'Rediger');
+  for (const [index, [prompt, answer]] of pairs.entries()) {
+    await expect(page.getByLabel(`Hint, linje ${index + 1}`)).toHaveValue(prompt);
+    await expect(page.getByLabel(`Svar, linje ${index + 1}`)).toHaveValue(answer);
+  }
+});
+
 test('keeps malformed rows invalid until repaired and retains preview edits in the source', async ({
   page,
 }) => {

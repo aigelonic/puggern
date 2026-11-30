@@ -1,5 +1,5 @@
 const APP_VERSION = '0.3.0'; // x-release-please-version
-const SHELL_REVISION = '23';
+const SHELL_REVISION = '24';
 const CACHE_NAME = `puggern-app-shell-${APP_VERSION}-${SHELL_REVISION}`;
 const SCOPE = new URL(self.registration.scope);
 let requestedActivation = false;
@@ -10,16 +10,16 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './icons/pug-192.png',
   './icons/pug-512.png',
-  './src/main.mjs?v=20',
+  './src/main.mjs?v=21',
   './src/history.mjs?v=3',
   './src/history-view.mjs?v=3',
   './src/practice-feedback.mjs?v=3',
-  './src/learning.mjs?v=10',
-  './src/spelling-feedback.mjs?v=1',
-  './src/profiles.mjs?v=12',
-  './src/word-sets.mjs?v=11',
+  './src/learning.mjs?v=11',
+  './src/spelling-feedback.mjs?v=2',
+  './src/profiles.mjs?v=13',
+  './src/word-sets.mjs?v=12',
   './src/creation-guard.mjs?v=3',
-  './src/share-word-set.mjs?v=4',
+  './src/share-word-set.mjs?v=5',
   './src/app-version.mjs',
   './src/app-updates.mjs',
 ];

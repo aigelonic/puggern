@@ -10,7 +10,7 @@ import {
   submitAnswer,
   wordsForExercise,
   wordsForDirection,
-} from './learning.mjs?v=10';
+} from './learning.mjs?v=11';
 import {
   addRewards,
   applyRunUpdates,
@@ -23,7 +23,7 @@ import {
   PROFILE_STATE_KEY,
   PROFILE_STATE_VERSION,
   saveProfileState,
-} from './profiles.mjs?v=12';
+} from './profiles.mjs?v=13';
 import { completedResult, createRun, personalBestMessage } from './history.mjs?v=3';
 import { createHistoryView } from './history-view.mjs?v=3';
 import {
@@ -31,7 +31,7 @@ import {
   saveWordSets,
   MAX_WORD_SET_NAME_LENGTH,
   MAX_WORD_SETS,
-} from './word-sets.mjs?v=11';
+} from './word-sets.mjs?v=12';
 import { recordCreationAttempt, MIN_CREATION_FORM_TIME_MS } from './creation-guard.mjs?v=3';
 import { APP_VERSION, isValidAppVersion } from './app-version.mjs';
 import { createAppUpdates } from './app-updates.mjs';
@@ -40,9 +40,9 @@ import {
   MAX_SHARE_URL_LENGTH,
   createShareUrl,
   parseShareUrl,
-} from './share-word-set.mjs?v=4';
+} from './share-word-set.mjs?v=5';
 import { answerFeedback, createPracticeEffects } from './practice-feedback.mjs?v=3';
-import { compareSpelling } from './spelling-feedback.mjs?v=1';
+import { compareSpelling } from './spelling-feedback.mjs?v=2';
 
 const status = document.querySelector('#connection-status');
 const appError = document.querySelector('#app-error');
