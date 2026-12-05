@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/aigelonic/puggern/compare/v0.3.0...v0.3.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* support pasted word pairs with spaced typographic dashes ([#91](https://github.com/aigelonic/puggern/issues/91)) ([66e0213](https://github.com/aigelonic/puggern/commit/66e0213213db27f6c8c4fa6c010a7ac107410959))
+
 ## [0.3.0](https://github.com/aigelonic/puggern/compare/v0.2.0...v0.3.0) (2026-11-01)
 
 
