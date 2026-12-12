@@ -4,12 +4,19 @@ import test from 'node:test';
 import releasePlease from 'release-please';
 import { check } from 'prettier';
 import { RepositoryFileCache } from '@google-automations/git-file-utils';
+import { parse } from 'node-html-parser';
 
 const sourceConfig = JSON.parse(
   readFileSync(new URL('../../release-please-config.json', import.meta.url), 'utf8'),
 );
 const { Manifest, setLogger } = releasePlease;
 setLogger({ info() {}, warn() {}, debug() {}, error() {} });
+
+test('HTML selectors remain compatible with the patched CSS parser', () => {
+  const root = parse('<section><a class="release" href="/v1">Version 1</a><a>Other</a></section>');
+  assert.equal(root.querySelector('section > a.release[href^="/"]')?.textContent, 'Version 1');
+  assert.equal(root.querySelectorAll('section a:not(.release)').length, 1);
+});
 
 test('release file discovery remains compatible with the patched glob matcher', async () => {
   const paths = ['frontend/src/main.mjs', 'frontend/service-worker.js', 'tests/engine.test.mjs'];
