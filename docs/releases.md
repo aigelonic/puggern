@@ -39,7 +39,7 @@ The numbers above illustrate the unreleased seed and initial shell revision,
 not values to restore after release. Do not annotate `SHELL_REVISION` with a
 release-please marker. The package's `extra-files` entries explicitly select
 `type: "generic"` for the module and worker paths. Installed release-please
-17.6.0's `build/src/updaters/generic.js` recognizes `x-release-please-version`
+17.12.0's `build/src/updaters/generic.js` recognizes `x-release-please-version`
 on the same line and replaces that line's first SemVer-looking literal;
 `build/src/strategies/base.js` dispatches the explicit generic updater. Keep only
 one version literal on each annotated line. The isolated fixture executes this
@@ -206,13 +206,13 @@ by existing CI. Action updates must also update the fixture version and verify
 the new upstream config schema and action inputs.
 
 The adopted action is
-[`v5.0.0`](https://github.com/googleapis/release-please-action/releases/tag/v5.0.0),
-verified at commit `45996ed1f6d02564a971a2fa1b5860e934307cf7`; its
-[action definition](https://github.com/googleapis/release-please-action/blob/45996ed1f6d02564a971a2fa1b5860e934307cf7/action.yml)
+[`v5.0.2`](https://github.com/googleapis/release-please-action/releases/tag/v5.0.2),
+verified at commit `668c1de704f17c706ec89857d41bc761a4835d9a`; its
+[action definition](https://github.com/googleapis/release-please-action/blob/668c1de704f17c706ec89857d41bc761a4835d9a/action.yml)
 supports the explicit token, target-branch, config-file, and manifest-file inputs
-used here. It bundles release-please **17.6.0**. Configuration is validated against
+used here. It bundles release-please **17.12.0**. Configuration is validated against
 that version's packaged
-[upstream schema](https://github.com/googleapis/release-please/blob/v17.6.0/schemas/config.json).
+[upstream schema](https://github.com/googleapis/release-please/blob/v17.12.0/schemas/config.json).
 The first-release `release-as` option is supported but deprecated upstream. It was
 used only for the initial `v0.1.0` release and must remain absent now that cleanup
 is complete.

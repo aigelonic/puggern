@@ -18,10 +18,10 @@ test('configuration and manifest match the selected upstream schemas', () => {
     const validate = ajv.compile(schema);
     assert.ok(validate(value), JSON.stringify(validate.errors));
   }
-  assert.equal(releasePlease.VERSION, '17.6.0');
+  assert.equal(releasePlease.VERSION, '17.12.0');
   assert.equal(
     config.$schema,
-    'https://raw.githubusercontent.com/googleapis/release-please/v17.6.0/schemas/config.json',
+    'https://raw.githubusercontent.com/googleapis/release-please/v17.12.0/schemas/config.json',
   );
 });
 
@@ -45,7 +45,7 @@ test('release workflow is main-only, serialized and least-privilege', () => {
   assert.equal(job.steps.length, 1);
   assert.equal(
     job.steps[0].uses,
-    'googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7',
+    'googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a',
   );
   assert.deepEqual(job.steps[0].with, {
     token: '${{ secrets.GITHUB_TOKEN }}',
